@@ -39,7 +39,7 @@ jobs:
 
       - name: Verify Flask Application
         run: |
-          timeout 10s python app.py
+           timeout 10s python app.py
           if [ $? -eq 124 ]; then
             echo "Flask application started successfully"
           else
