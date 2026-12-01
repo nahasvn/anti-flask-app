@@ -1,0 +1,114 @@
+{% extends "base.html" %}
+
+{% block title %}Temporal Citadel — Create Variant{% endblock %}
+
+{% block content %}
+<div class="auth-layout">
+  <section class="auth-card" aria-labelledby="register-heading">
+    <div class="eyebrow">
+      <span class="pulse-dot"></span>
+      Branch Registry • TVA
+    </div>
+
+    <h1 id="register-heading" class="auth-title">Anchor Variant</h1>
+    <p class="auth-subtitle">Register a new temporal signature to access the Citadel.</p>
+
+    {% if error %}
+      <div class="alert alert-error" role="alert">{{ error }}</div>
+    {% endif %}
+
+    <form method="post" action="{{ url_for('register') }}" class="auth-form" novalidate>
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+
+      <div class="field">
+        <label for="username">Variant ID</label>
+        <div class="input-wrap">
+          <input
+            type="text"
+            id="username"
+            name="username"
+            value="{{ username_value }}"
+            placeholder="Minimum 3 characters"
+            autocomplete="username"
+            required
+          >
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="email">Temporal Email</label>
+        <div class="input-wrap">
+          <input
+            type="email"
+            id="email"
+            name="email"
+            value="{{ email_value }}"
+            placeholder="watcher@citadel.tva"
+            autocomplete="email"
+            required
+          >
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="password">Access Key</label>
+        <div class="input-wrap">
+          <input
+            type="password"
+            id="password"
+            name="password"
+            placeholder="Minimum 6 characters"
+            autocomplete="new-password"
+            required
+          >
+          <button type="button" class="toggle-password" data-target="password" aria-label="Toggle password visibility">
+            Show
+          </button>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="confirm_password">Confirm Access Key</label>
+        <div class="input-wrap">
+          <input
+            type="password"
+            id="confirm_password"
+            name="confirm_password"
+            placeholder="Repeat access key"
+            autocomplete="new-password"
+            required
+          >
+        </div>
+      </div>
+
+      <button type="submit" class="btn-primary">Anchor to Timeline</button>
+    </form>
+
+    <div class="auth-footer">
+      Already anchored?
+      <a href="{{ url_for('login') }}" class="link-gold">Return to Sign In</a>
+    </div>
+  </section>
+
+  <aside class="scene-caption" aria-hidden="true">
+    <blockquote class="scene-quote">
+      "Every branch carries a story worth holding together."
+      <span>Yggdrasil Nexus • Sacred Timeline</span>
+    </blockquote>
+  </aside>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  document.querySelectorAll(".toggle-password").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const target = document.getElementById(btn.dataset.target);
+      if (!target) return;
+      const hidden = target.type === "password";
+      target.type = hidden ? "text" : "password";
+      btn.textContent = hidden ? "Hide" : "Show";
+    });
+  });
+</script>
+{% endblock %}

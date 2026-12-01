@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+
+{% block title %}Temporal Citadel — Command View{% endblock %}
+
+{% block content %}
+<div class="dashboard-shell">
+  <header class="topbar">
+    <div class="brand-lockup">
+      <div class="brand-crest" aria-hidden="true">L</div>
+      <div>
+        <div class="brand-name">Temporal Citadel</div>
+        <div class="brand-sub">End of Time Command</div>
+      </div>
+    </div>
+
+    <div class="topbar-actions">
+      <div class="user-pill">
+        <span class="pulse-dot"></span>
+        <span>{{ user["username"] }}</span>
+        <span class="user-role">• {{ user["role"] }}</span>
+      </div>
+      <form method="post" action="{{ url_for('logout') }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        <button type="submit" class="btn-logout">Step Away</button>
+      </form>
+    </div>
+  </header>
+
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      {% for category, message in messages %}
+        <div class="alert alert-{{ category }}" role="status" style="max-width: 560px;">{{ message }}</div>
+      {% endfor %}
+    {% endif %}
+  {% endwith %}
+
+  <section class="hero-panel">
+    <div class="eyebrow">
+      <span class="pulse-dot"></span>
+      Active Temporal Session
+    </div>
+    <h1>Welcome, {{ user["username"] }}</h1>
+    <p>
+      All branches of the World Tree are currently woven and stabilized. Use
+      <strong>Cinema View</strong> in the bottom-right corner to inspect the full-screen
+      climax walk, or load a custom MP4/WebM loop anytime.
+    </p>
+  </section>
+
+  <section class="branch-grid" aria-label="Monitored timeline branches">
+    {% for branch in branches %}
+      <article class="branch-card">
+        <div class="branch-id">{{ branch["id"] }}</div>
+        <div class="branch-name">{{ branch["name"] }}</div>
+        <div class="branch-meta">
+          <span class="branch-status">{{ branch["status"] }}</span>
+          <span>Coherence: {{ branch["energy"] }}</span>
+        </div>
+      </article>
+    {% endfor %}
+  </section>
+</div>
+{% endblock %}

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}Temporal Citadel — Login{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <!-- Layered Climax Background: Optional Video + Poster Image + Live Walking Loki Canvas -->
+  <div class="bg-stage" aria-hidden="true">
+    {% if has_bg_image %}
+      <img
+        class="bg-poster"
+        src="{{ url_for('static', filename='images/loki-climax.png') }}"
+        alt=""
+      >
+    {% endif %}
+
+    <video
+      id="climax-video"
+      class="bg-video {% if has_mp4 or has_webm %}is-active{% endif %}"
+      autoplay
+      muted
+      loop
+      playsinline
+      {% if has_bg_image %}poster="{{ url_for('static', filename='images/loki-climax.png') }}"{% endif %}
+    >
+      {% if has_webm %}
+        <source src="{{ url_for('static', filename='videos/loki-climax.webm') }}" type="video/webm">
+      {% endif %}
+      {% if has_mp4 %}
+        <source src="{{ url_for('static', filename='videos/loki-climax.mp4') }}" type="video/mp4">
+      {% endif %}
+    </video>
+
+    <canvas id="loki-climax-canvas" class="bg-canvas"></canvas>
+    <div class="bg-vignette"></div>
+    <div class="bg-grain"></div>
+  </div>
+
+  <main class="app-shell">
+    {% block content %}{% endblock %}
+  </main>
+
+  <div class="scene-hud" aria-label="Background scene controls">
+    <span id="scene-mode-label">
+      {% if has_mp4 or has_webm %}Video Loop{% else %}Climax Scene{% endif %}
+    </span>
+    <button type="button" id="toggle-motion-btn" class="hud-btn">Pause Motion</button>
+    <button type="button" id="cinema-mode-btn" class="hud-btn">Cinema View</button>
+    <label class="hud-btn hud-upload" title="Preview a local MP4 or WebM video in the background">
+      Load Video
+      <input type="file" id="custom-video-input" accept="video/mp4,video/webm">
+    </label>
+  </div>
+
+  <script src="{{ url_for('static', filename='js/scene.js') }}"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

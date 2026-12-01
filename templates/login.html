@@ -1,0 +1,118 @@
+{% extends "base.html" %}
+
+{% block title %}Temporal Citadel — Sign In{% endblock %}
+
+{% block content %}
+<div class="auth-layout">
+  <section class="auth-card" aria-labelledby="login-heading">
+    <div class="eyebrow">
+      <span class="pulse-dot"></span>
+      End of Time • Sacred Citadel
+    </div>
+
+    <h1 id="login-heading" class="auth-title">Glorious Purpose</h1>
+    <p class="auth-subtitle">Authenticate your temporal signature to step onto the loom.</p>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, message in messages %}
+          <div class="alert alert-{{ category }}" role="status">{{ message }}</div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+    {% if error %}
+      <div class="alert alert-error" role="alert">{{ error }}</div>
+    {% endif %}
+
+    <form method="post" action="{{ url_for('login', next=request.args.get('next', '')) }}" class="auth-form" novalidate>
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+
+      <div class="field">
+        <label for="username">Variant ID</label>
+        <div class="input-wrap">
+          <input
+            type="text"
+            id="username"
+            name="username"
+            value="{{ username_value }}"
+            placeholder="e.g. loki"
+            autocomplete="username"
+            required
+          >
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="password">Access Key</label>
+        <div class="input-wrap">
+          <input
+            type="password"
+            id="password"
+            name="password"
+            placeholder="Enter access key"
+            autocomplete="current-password"
+            required
+          >
+          <button type="button" class="toggle-password" data-target="password" aria-label="Toggle password visibility">
+            Show
+          </button>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <label class="checkbox-label">
+          <input type="checkbox" name="remember">
+          Keep timeline anchored
+        </label>
+        <a href="{{ url_for('register') }}" class="link-gold">New variant?</a>
+      </div>
+
+      <button type="submit" class="btn-primary">Enter the Citadel</button>
+    </form>
+
+    <div class="demo-box">
+      <div>
+        Demo: <code>{{ demo_username }}</code> / <code>{{ demo_password }}</code>
+      </div>
+      <button type="button" id="fill-demo-btn" class="btn-ghost">Fill Demo</button>
+    </div>
+
+    <div class="auth-footer">
+      Unregistered timeline watcher?
+      <a href="{{ url_for('register') }}" class="link-gold">Create Variant Signature</a>
+    </div>
+  </section>
+
+  <aside class="scene-caption" aria-hidden="true">
+    <blockquote class="scene-quote">
+      "I know what kind of god I need to be. For you. For all of us."
+      <span>Temporal Loom Climax • God of Stories</span>
+    </blockquote>
+  </aside>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  document.querySelectorAll(".toggle-password").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const target = document.getElementById(btn.dataset.target);
+      if (!target) return;
+      const hidden = target.type === "password";
+      target.type = hidden ? "text" : "password";
+      btn.textContent = hidden ? "Hide" : "Show";
+    });
+  });
+
+  const fillBtn = document.getElementById("fill-demo-btn");
+  if (fillBtn) {
+    fillBtn.addEventListener("click", () => {
+      const userField = document.getElementById("username");
+      const passField = document.getElementById("password");
+      if (userField) userField.value = "{{ demo_username }}";
+      if (passField) passField.value = "{{ demo_password }}";
+    });
+  }
+</script>
+{% endblock %}
